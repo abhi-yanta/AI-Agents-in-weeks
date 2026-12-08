@@ -1,0 +1,29 @@
+## D01 · 2026-10-24
+
+# QUIZ
+
+Question 1: What does load_dotenv() do in this script?
+load_dotenv() loads variables from your .env file, such as an API key.
+
+Question 2: In your script, what does temperature=2 mainly affect?
+Temperature affects how varied or predictable the response is. A higher value usually makes responses less predictable.
+
+Question 3: What does sys.argv[1:] contain in this script?
+sys.argv[1:] contains the command-line arguments after the script name—your question is assembled from them.
+
+Question 4: Why does the script call time.perf_counter() before and after the Gemini request?
+time.perf_counter() measures how long the Gemini request took. Token counts come from response.usage_metadata.
+
+Question 5: Which expression gets the text Gemini generated?
+response.text contains Gemini’s generated text
+
+Question 6: Why is the code under if __name__ == "__main__":?
+That block runs when the file is executed directly.
+
+
+
+Built: My first LLM call as a chat_bot. I also tested the the temperature change
+
+Confused by: mixed up with request time (`time.perf_counter()`) with token counts (`response.usage_metadata`). 
+
+First step tomorrow: compare the responses, and note how their variation differs.
