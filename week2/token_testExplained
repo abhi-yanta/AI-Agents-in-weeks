@@ -1,0 +1,108 @@
+```python
+from dotenv import load_dotenv
+from google import genai
+```
+
+- `from dotenv import load_dotenv` imports a function that loads environment variables from a `.env` file.
+- `from google import genai` imports the Gemini API library.
+
+Environment variables are often used to store configuration, especially credentials such as the Gemini API key.
+
+```python
+load_dotenv()
+```
+
+This looks for a `.env` file and loads its variables into the current Python process. The Gemini client can then use the API key automatically.
+
+```python
+MODEL = "gemini-3.5-flash-lite"
+```
+
+This creates a constant named `MODEL` containing the Gemini model that will count the tokens.
+
+Constants are written in uppercase by convention, although Python does not require it.
+
+```python
+client = genai.Client()
+```
+
+This creates a Gemini API client. The client provides access to Gemini features through `client.models`.
+
+```python
+# Message to count
+message = "Artificial Intelligence is changing the world."
+```
+
+This stores the first text in a variable named `message`.
+
+The text is a short string containing a complete sentence.
+
+```python
+# Count tokens
+result = client.models.count_tokens(
+    model=MODEL,
+    contents=message
+)
+```
+
+This sends the message to Gemini's token-counting API.
+
+- `count_tokens()` calculates how many tokens are used to represent the text.
+- `model=MODEL` specifies the model used for counting.
+- `contents=message` supplies the text to count.
+- The returned result is stored in `result`.
+
+```python
+print("Message:", message)
+print("Token count:", result.total_tokens)
+```
+
+These lines display the original message and the calculated number of tokens.
+
+- `result.total_tokens` is the total token count returned by Gemini.
+- `print("Message:", message)` prints two values with a space between them.
+
+```python
+# Try counting a longer message
+long_message = """
+Artificial Intelligence is a branch of computer science
+that focuses on building machines capable of performing
+tasks that normally require human intelligence.
+"""
+```
+
+This creates a longer multiline string.
+
+Triple quotes `"""..."""` allow the text to span several lines. The newline characters and indentation inside the string are included in the content.
+
+```python
+result = client.models.count_tokens(
+    model=MODEL,
+    contents=long_message
+)
+```
+
+This repeats the token-counting operation for `long_message`.
+
+The assignment also replaces the earlier `result` variable with the new token-counting result.
+
+```python
+print("\nLong message token count:", result.total_tokens)
+```
+
+This prints the token count for the longer message.
+
+The `"\n"` at the beginning adds a blank line before the output. This is a newline character that separates the first result from the second result.
+
+## Overall flow
+
+1. Load environment variables.
+2. Import the Gemini library.
+3. Select the Gemini model.
+4. Create a Gemini client.
+5. Store a short message.
+6. Count the short message's tokens.
+7. Print the message and token count.
+8. Store a longer multiline message.
+9. Count the longer message's tokens.
+10. Print the new token count.

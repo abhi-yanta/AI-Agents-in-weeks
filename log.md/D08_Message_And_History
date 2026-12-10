@@ -1,0 +1,38 @@
+## D01 · 2026-10-25
+
+# QUIZ
+
+Question: Why does a long chat become slower and more expensive?
+Answer: It processes more previous messages, using more tokens.
+
+Question: What grows as a conversation continues?
+Answer: The chat history.
+
+Question: How can you reduce chat cost?
+Answer: Reset or summarize the chat.
+
+Question: What is sent to the AI each turn?
+Answer: The full chat history.
+
+Question: What should a chat summary keep?
+Answer: Essential context.
+
+Why does a long chat get slower and more expensive?
+Answer: Because the diary grows, so Gemini must read more words every time.
+
+What happens as each message is added?
+Answer: The chat history becomes longer.
+
+What does the AI process every time you reply?
+Answer: The whole chat history.
+
+Why does more chat history increase cost?
+Answer: It uses more tokens.
+
+What should you do to keep a long chat manageable?
+Answer: Reset or summarize it while keeping essential context.
+
+
+Built: a chat LLM which is trained on multiple attributes.
+Confused of: idea of storing history of chats for enhancement .
+First Step Tomorrow: train chat.py on different condition

@@ -20,7 +20,7 @@ def ask_gemini(question):
     model=MODEL,        #arguments 
     contents=question,
     config=types.GenerateContentConfig(
-        temperature=2
+        temperature=0.2
     )
 )
 
