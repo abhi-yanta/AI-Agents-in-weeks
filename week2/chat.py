@@ -171,8 +171,5 @@ def main():
             except Exception as error:
                 history.pop()
                 print(f"Error: {error}")
-
-
-
 if __name__ == "__main__":
     main()
