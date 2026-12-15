@@ -1,0 +1,24 @@
+## D02 · 2026-10-26
+
+# QUIZ
+
+Question: What is prompt engineering?
+Answer: Designing clear instructions to get better responses from AI.
+
+Question: Why should we use delimiters?
+Answer: To separate instructions from the input text.
+
+Question: What is few-shot prompting?(Zero Shot)
+Answer: Providing examples to guide the AI's response.
+
+Question: Why should prompts be specific?
+Answer: To get more accurate and relevant outputs.
+
+Question: What is the benefit of assigning a role to AI?
+Answer: It helps AI understand the context and respond accordingly.
+
+Built: a prompt engineering lab which compares five different prompting techniques using Gemini and OpenAI.
+
+Confused of: understanding the differences between old and new OpenAI SDK and handling API errors.
+
+First Step Tomorrow: complete the remaining prompt engineering readings and practise few-shot prompting.
