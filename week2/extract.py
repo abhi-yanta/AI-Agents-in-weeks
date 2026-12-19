@@ -44,7 +44,7 @@ sentences = [
     "send internship application by Sunday, zaroori hai"
 ]
 
-task = []
+tasks = []
 
 for sentence in sentences:
     task = extract_task(sentence)

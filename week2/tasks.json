@@ -1,0 +1,42 @@
+[
+    {
+        "title": "Submit DBMS assignment",
+        "due": "Friday",
+        "priority": "high"
+    },
+    {
+        "title": "Maths homework complete karna hai",
+        "due": "tomorrow",
+        "priority": "high"
+    },
+    {
+        "title": "Call Rahul",
+        "due": "tomorrow",
+        "priority": "med"
+    },
+    {
+        "title": "Finish project report",
+        "due": "tonight",
+        "priority": "high"
+    },
+    {
+        "title": "Pay electricity bill",
+        "due": "Monday",
+        "priority": "med"
+    },
+    {
+        "title": "presentation banana hai",
+        "due": "next week",
+        "priority": "high"
+    },
+    {
+        "title": "buy groceries",
+        "due": null,
+        "priority": "med"
+    },
+    {
+        "title": "send internship application",
+        "due": "Sunday",
+        "priority": "high"
+    }
+]
