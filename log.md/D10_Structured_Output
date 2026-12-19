@@ -1,0 +1,19 @@
+## D02 · 2026-10-27
+
+# QUIZ
+
+Q1. What does str | None mean in Python?
+A string or None is allowed
+
+Q2. What does list[str] mean in Python?
+A list containing only strings
+
+Q3. What does Literal["low", "med", "high"] mean?
+Literal["low", "med", "high"] restricts the value to exactly those three options.
+
+
+Built: Gemini structured output using Pydantic to extract tasks from English and Hinglish sentences and save them in JSON.
+
+Confused of: Understanding how validation errors are handled and retried.
+
+First Step Tomorrow: Build on structured task extraction and explore the next AI agent concept
