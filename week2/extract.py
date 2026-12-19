@@ -2,6 +2,7 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 from typing import Literal
 
 load_dotenv()
@@ -21,24 +22,24 @@ def extract_task(sentence):
     try:
         response = client.models.generate_content (
             model=MODEL,
-            contnets=prompt,
+            contents=prompt,
             config=types.GenerateContentConfig(
-                response_mime_types="application/json",
+                response_mime_type="application/json",
                 response_schema=Task,
             ),
         )
 
         return Task.model_validate_json(response.text)
 
-    except Exception as e:
-        is attempt == 0:
+    except ValidationError as e:
+        if attempt == 0:
             prompt += f"\nYour previous output has this error: {e}. Try Again."
             print('Retrying...')
         else:
             print("Failed after retry", e)
             return None
 
-            
+
 # sentence = "bhai aaj raat project report finish karni hai"
 # task = extract_task(sentence)
 
@@ -62,6 +63,10 @@ tasks = []
 
 for sentence in sentences:
     task = extract_task(sentence)
+
+    if task is None:
+        continue
+
     tasks.append(task.model_dump())
 
     print("\nInput:", sentence)

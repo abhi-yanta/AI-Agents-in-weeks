@@ -5,17 +5,17 @@
         "priority": "high"
     },
     {
-        "title": "Maths homework complete karna hai",
-        "due": "tomorrow",
-        "priority": "high"
+        "title": "maths homework complete karna hai",
+        "due": "kal",
+        "priority": "med"
     },
     {
-        "title": "Call Rahul",
+        "title": "call Rahul",
         "due": "tomorrow",
         "priority": "med"
     },
     {
-        "title": "Finish project report",
+        "title": "finish project report",
         "due": "tonight",
         "priority": "high"
     },
