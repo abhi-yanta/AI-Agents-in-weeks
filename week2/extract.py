@@ -15,16 +15,30 @@ class Task(BaseModel):
     priority: Literal["low", "med", "high"]
 
 def extract_task(sentence):
-    response = client.models.generate_content(
-        model = MODEL,
-        contents = f"Extract a task from this sentence: {sentence}",
-        config = types.GenerateContentConfig(
-            response_mime_type = "application/json",
-            response_schema = Task,
-        ),
-    )
-    return Task.model_validate_json(response.text)
+   prompt = f"Extract a task from this sentence: {sentence}"
 
+   for attempt in range(2):
+    try:
+        response = client.models.generate_content (
+            model=MODEL,
+            contnets=prompt,
+            config=types.GenerateContentConfig(
+                response_mime_types="application/json",
+                response_schema=Task,
+            ),
+        )
+
+        return Task.model_validate_json(response.text)
+
+    except Exception as e:
+        is attempt == 0:
+            prompt += f"\nYour previous output has this error: {e}. Try Again."
+            print('Retrying...')
+        else:
+            print("Failed after retry", e)
+            return None
+
+            
 # sentence = "bhai aaj raat project report finish karni hai"
 # task = extract_task(sentence)
 
