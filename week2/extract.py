@@ -6,7 +6,7 @@ from typing import Literal
 
 load_dotenv()
 
-MODEl = "gemini-3.5-flash-lite"
+MODEL = "gemini-3.5-flash-lite"
 client = genai.Client()
 
 class Task(BaseModel):
@@ -15,24 +15,18 @@ class Task(BaseModel):
     priority: Literal["low", "med", "high"]
 
 def extract_task(sentence):
-    response = cleint.models.generate_content(
+    response = client.models.generate_content(
         model = MODEL,
-        contents = f"Extract a task from this sentence: {sentenec}",
+        contents = f"Extract a task from this sentence: {sentence}",
         config = types.GenerateContentConfig(
-            response_mine_type = "application/json",
+            response_mime_type = "application/json",
             response_schema = Task,
         ),
     )
     return Task.model_validate_json(response.text)
 
-sentence = "Submit DBMS assignment by friday, urgent"
-task = Task(
-    title="Submit DBMS assignment",
-    due="Friday",
-    priority="high"
-)
-
-
+sentence = "bhai aaj raat project report finish karni hai"
+task = extract_task(sentence)
 
 print(task)
 print(task.model_dump())
