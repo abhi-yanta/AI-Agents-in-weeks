@@ -29,3 +29,33 @@ PROVIDERS = {
         "model": "qwen3:4b",
     },
 }
+
+def chat(messages, provider="gemini"):
+    if provider not in PROVIDERS:
+        raise ValueError(f"Unknown provider: {provider}")
+
+
+    config = PROVIDERS[provider]
+
+    if not config["api_key"]:
+        raise ValueError(f"Missing API key for {provider}")
+
+    client = OpenAI(
+        base_url=config["base_url"],
+        api_key=config["api_key"],
+    )
+
+    response = client.chat.completions.create(
+        model=config["model"],
+        messages=messages,
+    )
+
+    return response.choices[0].message.content
+
+if __name__=="__main__":
+    messages = [
+        {"role": "user", "content": "Explain Python functions simply."}
+    ]
+
+    answer = chat(messages, provider="openrouter")
+    print(answer)
