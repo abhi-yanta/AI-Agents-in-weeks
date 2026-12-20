@@ -1,0 +1,29 @@
+## D02 · 2026-10-28
+
+# QUIZ
+
+Q1. What is the main purpose of using an OpenAI-compatible API wrapper?
+
+Answer: B. To use different LLM providers through a common interface.
+
+Q2. Which Python library did we use to connect all four providers?
+
+Answer: C. OpenAI Python SDK.
+
+Q3. Which base URL connects the OpenAI SDK to your locally running Ollama server?
+
+Answer: B. http://localhost:11434/v1
+
+Q4. Which provider was the fastest in our benchmark?
+
+Answer: B. Groq.
+
+Q5. What does time.perf_counter() measure in our benchmark?
+
+Answer: C. Execution time / latency.
+
+
+
+- Built: A unified LLM wrapper supporting Gemini, Groq, OpenRouter and local Ollama.
+- Confused: OpenAI-compatible API configuration and local model inference speed.
+- Tomorrow: Connect the provider wrapper to chat.py with a --provider flag.
