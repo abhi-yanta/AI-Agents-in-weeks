@@ -1,6 +1,8 @@
 import os 
+import time
 from dotenv import load_dotenv
 from openai import OpenAI
+from openai import APIStatusError
 
 load_dotenv()
 
@@ -30,6 +32,28 @@ PROVIDERS = {
     },
 }
 
+def chat_with_retry(client, model, messages):
+    delays = [1, 2, 4]
+
+    for attempt in range(4):
+        try:
+            response = client.chat.completions.create(
+                model=model,
+                messages=messages
+            )
+            return response.choices[0].message.content
+
+        except APIStatusError as e:
+            if e.status.code != 429 and e.status.code < 500:
+                raise
+
+            if attempt == 3:
+                raise
+
+            delay = delays[attempt]
+            print(f"Temporary error ({e.status_code}). Retrying in {delay}s...")
+            time.sleep(delay)
+
 def chat(messages, provider="gemini"):
     if provider not in PROVIDERS:
         raise ValueError(f"Unknown provider: {provider}")
@@ -41,16 +65,16 @@ def chat(messages, provider="gemini"):
         raise ValueError(f"Missing API key for {provider}")
 
     client = OpenAI(
+        max_retries=0,
         base_url=config["base_url"],
         api_key=config["api_key"],
     )
 
-    response = client.chat.completions.create(
-        model=config["model"],
-        messages=messages,
+    return chat_with_retry(
+        client,
+        config["model"],
+        messages
     )
-
-    return response.choices[0].message.content
 
 if __name__=="__main__":
    import time
