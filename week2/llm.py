@@ -53,9 +53,37 @@ def chat(messages, provider="gemini"):
     return response.choices[0].message.content
 
 if __name__=="__main__":
-    messages = [
-        {"role": "user", "content": "Explain Python functions simply."}
-    ]
+   import time
 
-    answer = chat(messages, provider="openrouter")
-    print(answer)
+   prompts = [
+    "Explain Python functions in simple words.",
+    "What is difference between a list and a tuple in Python?",
+    "Give me three practical uses of AI agnets.",
+   ]
+
+   providers = ["gemini", "groq", "openrouter", "ollama"]
+
+   print("\n=========== PROVIDER BENCHMARK ============\n")
+
+   for provider in providers:
+    print(f"\nProvider: {provider}")
+    print("-" * 50)
+
+    for i, prompt in enumerate(prompts, start=1):
+        messages = [
+            {"role": "user", "content": prompt}
+        ]
+
+        try:
+            start = time.perf_counter()
+            answer = chat(messages, provider=provider)
+            latency = time.perf_counter() - start
+
+            print(f"Prompt {i}:")
+            print(f"Latency: {latency:.2f} seconds")
+            print(f"Response Length: {len(answer)} characters")
+            print()
+
+        except Exception as e:
+            print(f"Prompt {i} failed: {e}")
+            print()
