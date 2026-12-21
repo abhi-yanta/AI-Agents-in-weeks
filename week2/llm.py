@@ -44,14 +44,17 @@ def chat_with_retry(client, model, messages):
             return response.choices[0].message.content
 
         except APIStatusError as e:
-            if e.status.code != 429 and e.status.code < 500:
+            status = e.status_code
+
+            
+            if status != 429 and not (500 <= status < 600):
                 raise
 
             if attempt == 3:
                 raise
 
             delay = delays[attempt]
-            print(f"Temporary error ({e.status_code}). Retrying in {delay}s...")
+            print(f"Temporary error ({status}). Retrying in {delay}s...")
             time.sleep(delay)
 
 def chat(messages, provider="gemini"):
@@ -75,6 +78,24 @@ def chat(messages, provider="gemini"):
         config["model"],
         messages
     )
+
+
+def reliable_chat(messages, provider="gemini"):
+    try:
+        return chat(messages, provider=provider)
+
+    except APIStatusError as e:
+        status = e.status_code
+
+
+        if provider == "gemini" and (
+            status == 429 or 500 <= status < 600
+        ):
+            print("Gemini failed. Switching to Groq...")
+            return chat(messages, provider="groq")
+
+        raise
+
 
 if __name__=="__main__":
    import time
