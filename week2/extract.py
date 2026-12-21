@@ -48,32 +48,34 @@ def extract_task(sentence):
 
 ## 8 messy English + Hinglish inputs and save them to tasks.json.
 
-sentences = [
-    "Submit DBMS assignment by Friday, urgent",
-    "kal tak maths homework complete karna hai",
-    "remind me to call Rahul tomorrow",
-    "bhai aaj raat project report finish karni hai",
-    "Pay electricity bill before Monday",
-    "next week presentation banana hai, high priority",
-    "buy groceries",
-    "send internship application by Sunday, zaroori hai"
-]
+if __name__ == "__main__":
 
-tasks = []
+    sentences = [
+        "Submit DBMS assignment by Friday, urgent",
+        "kal tak maths homework complete karna hai",
+        "remind me to call Rahul tomorrow",
+        "bhai aaj raat project report finish karni hai",
+        "Pay electricity bill before Monday",
+        "next week presentation banana hai, high priority",
+        "buy groceries",
+        "send internship application by Sunday, zaroori hai"
+    ]
 
-for sentence in sentences:
-    task = extract_task(sentence)
+    tasks = []
 
-    if task is None:
-        continue
+    for sentence in sentences:
+        task = extract_task(sentence)
 
-    tasks.append(task.model_dump())
+        if task is None:
+            continue
 
-    print("\nInput:", sentence)
-    print("Output:",task)
+        tasks.append(task.model_dump())
 
-with open("week2/tasks.json", "w") as file:
-    import json
-    json.dump(tasks, file, indent=4, ensure_ascii=False)
+        print("\nInput:", sentence)
+        print("Output:",task)
 
-print("\nAll tasks saved to week2/tasks.json")
+    with open("week2/tasks.json", "w") as file:
+        import json
+        json.dump(tasks, file, indent=4, ensure_ascii=False)
+
+    print("\nAll tasks saved to week2/tasks.json")
