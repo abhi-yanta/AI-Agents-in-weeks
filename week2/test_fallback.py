@@ -1,10 +1,12 @@
 from types import SimpleNamespace 
 from unittest.mock import MagicMock 
+
 import httpx
 from unittest.mock import patch 
 from openai import RateLimitError
 from week2.llm import reliable_chat
 from week2.llm import chat_with_retry 
+
 
 
 messages = [{"role": "user", "content": "Hello"}]
@@ -27,6 +29,7 @@ with patch("week2.llm.chat") as mock_chat:
     result = reliable_chat(messages)
 
     print("Final result:", result)
+<<<<<<< HEAD
     print("Calls:", mock_chat.call_args_list)
 
 
@@ -53,3 +56,5 @@ with patch ("week2.llm.time.sleep") as mock_sleep:
     print("\n Retry result:", result)
     print("Retry delays:", [c.args[0] for c in mock_sleep.call_args_list])
     print("Total API attempts:", client.chat.completions.create.call_count)
+    print("Calls:", mock_chat.call_args_list)
+
