@@ -46,3 +46,91 @@ def remember_fact(key, value):
     memory.remember(key, value)
     save_memory()
     return f"Remember {key}: {value}"
+
+def handle_remember(text):
+    content = text[len("/remember "):]
+    key, separator, value = content.partition(" ")
+
+    if not separator:
+        return "Usage: /remember name Abhinav"
+
+    return remember_fact(key, value)
+
+def handle_recall(text):
+    key = text[len("/recall "):].strip()
+    return memory.recall(key)
+
+def handle_memory():
+    return memory.show_all()
+
+def ask_ai():
+    messages = [
+        {"Role": "system", "content": SYSTEM_PROMPT},
+        *history
+    ]
+
+    answer = reliable_chat(messages, provider=DEFAULT_PROVIDER)
+
+    history.append({"role": "assistant", "content": answer})
+
+    return answer
+    
+def send_message(text):
+    history.append({"role": "user", "content": text})
+
+    try :
+        return ask_ai()
+
+    except Exception:
+        history.pop()
+        raise
+
+def handle_extract(text):
+    sentence = text[len("extract "):].strip()
+
+    if not sentence:
+        return "Usage: /extract your task here"
+
+    task  = extract_task(sentence)
+
+    if task is None:
+        return "Task extraction failed."
+
+    return task.model_deump()
+
+
+
+def main():
+    load_memory()
+    print ("Pocket chat started! Type /help for commands.")
+
+    while True:
+        text = imput ("/nYou: ").strip()
+
+        if text == "/exit":
+            save_memory()
+            print("GoodBye!")
+            break
+
+        elif text == "/remember" or text.startswith("/remember"):
+            print(handle_remember(text))
+
+        elif text.startswith("/recall "):
+            print(handle_recall(text))
+
+        elif text == "/memory":
+            print(handle_memory())
+
+        elif text.startswith("/extract "):
+            print(handle_extract(text))
+
+        elif text == "/reset":
+            history.clear()
+            print("Chat history cleared.")
+
+        elif text:
+            print("AI:", send_message(text))
+
+
+if __name__ == "__main__":
+    main()
