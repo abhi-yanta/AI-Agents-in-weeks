@@ -33,8 +33,8 @@ memory = Memory()
 def load_memory():
     global memory 
 
-    if MEMORY_FILE.exist():
-        with open(MEMORY_FILE, "r", encoding="utf-8") as filr:
+    if MEMORY_FILE.exists():
+        with open(MEMORY_FILE, "r", encoding="utf-8") as file:
             memory.data = json.load(file)
 
 
@@ -65,7 +65,7 @@ def handle_memory():
 
 def ask_ai():
     messages = [
-        {"Role": "system", "content": SYSTEM_PROMPT},
+        {"role": "system", "content": SYSTEM_PROMPT},
         *history
     ]
 
@@ -81,12 +81,15 @@ def send_message(text):
     try :
         return ask_ai()
 
-    except Exception:
+    except Exception as e:
         history.pop()
-        raise
+        print("API Error:", repr(e))
+        if hasattr(e, "body"):
+            print("Details:", e.body)
+        return "Message Failed. Checked the API error above."
 
 def handle_extract(text):
-    sentence = text[len("extract "):].strip()
+    sentence = text[len("/extract "):].strip()
 
     if not sentence:
         return "Usage: /extract your task here"
@@ -96,7 +99,7 @@ def handle_extract(text):
     if task is None:
         return "Task extraction failed."
 
-    return task.model_deump()
+    return task.model_dump()
 
 
 
@@ -105,7 +108,7 @@ def main():
     print ("Pocket chat started! Type /help for commands.")
 
     while True:
-        text = imput ("/nYou: ").strip()
+        text = input ("\nYou: ").strip()
 
         if text == "/exit":
             save_memory()
