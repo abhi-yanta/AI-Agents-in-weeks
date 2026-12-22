@@ -1,0 +1,45 @@
+## D02 · 2026-10-29
+
+# QUIZ
+
+
+1. What is the main purpose of exponential backoff in API calls?
+   C. Retry after increasing delays
+
+2. Which HTTP status code commonly indicates API rate limiting?
+   A. 429
+
+3. In our D12 retry sequence, what delays are used?
+   A. 1s, 2s, 4s
+
+4. What does automatic fallback do in Pocket Chat?
+   D. Switches to Groq when Gemini keeps failing
+
+5. Which features does Pocket Chat support?
+   A. Structured task extraction
+   B. Persistent memory
+   D. Save and load chat history
+
+6. The Week 1 Memory class stores information in RAM by itself.
+   True
+
+7. What is the purpose of Pydantic's model_dump() method?
+   D. Convert a model into a Python dictionary
+
+8. The /load command must be entered directly in PowerShell after Pocket Chat exits to restore a conversation.
+   False (The application must be running, and /load must be entered inside Pocket Chat.)
+
+9. Which file stores Pocket Chat's persistent facts?
+   B. memory.json
+
+
+10. Why should API keys be stored in environment variables rather than hardcoded in source code?
+   C. To improve secret handling and reduce accidental exposure
+
+
+
+- Built: A multi-provider AI chatbot (Pocket Chat) with Gemini, Groq, OpenRouter and Ollama, 
+         exponential backoff, automatic fallback, persistent memory, chat history and Pydantic task extraction.
+- Confused: Difference between temporary RAM memory and persistent JSON memory; how retry, 
+            fallback and API rate limits work together.
+- Tomorrow: Verify D12 commit, tag and push; begin D13 of the AI Agents course.

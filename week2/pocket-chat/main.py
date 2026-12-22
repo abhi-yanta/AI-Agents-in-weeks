@@ -101,19 +101,59 @@ def handle_extract(text):
 
     return task.model_dump()
 
+def save_chat():
+    filename = datetime.now().strftime("%Y%m%d_%H%M%S") + ".json"
+    chat_file = CHAT_DIR / filename
+
+    with open(chat_file, "w", encoding="utf-8") as file:
+        json.dump(history, file, indent=4)
+
+    return f"Chat saved: {filename}"
+
+def load_chat():
+    files = sorted(CHAT_DIR.glob("*.json"))
+
+    if not files:
+        return "No saved chats found."
+
+    with open(files[-1], "r", encoding="utf-8") as file:
+        history.clear()
+        history.extend(json.load(file))
+
+    return "Latest chat loaded."
 
 
 def main():
     load_memory()
-    print ("Pocket chat started! Type /help for commands.")
+    print("Pocket Chat started! Type /help for commands.")
 
     while True:
         text = input ("\nYou: ").strip()
+
+        if text == "/help":
+            print("""
+            Commands:
+            /help       - Show commands
+            /save       - Save Chat
+            /load       - Load latest chat
+            /reset      - Clear current chat 
+            /remember   - Save a fact
+            /recall     - Recall a fact 
+            /memory     - Show saved facts
+            /extract    - Extract a task 
+            /exit       - Exit Pocket Chat 
+            """)
 
         if text == "/exit":
             save_memory()
             print("GoodBye!")
             break
+
+        elif text =="/save":
+            print(save_chat())
+
+        elif text == "/load":
+            print(load_chat())
 
         elif text == "/remember" or text.startswith("/remember"):
             print(handle_remember(text))
