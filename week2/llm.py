@@ -32,16 +32,22 @@ PROVIDERS = {
     },
 }
 
-def chat_with_retry(client, model, messages):
+def chat_with_retry(client, model, messages, tools=None, tool_choice=None):
     delays = [1, 2, 4]
 
     for attempt in range(4):
         try:
-            response = client.chat.completions.create(
+            request = dict(
                 model=model,
-                messages=messages
+                messages=messages,
             )
-            return response.choices[0].message.content
+            if tools is not None:
+                request["tools"] = tools
+            if tool_choice is not None:
+                request["tool_choice"] = tool_choice
+            response = client.chat.completions.create(**request)
+            message = response.choices[0].message
+            return response if tools is not None else message.content
 
         except APIStatusError as e:
             status = e.status_code
@@ -57,7 +63,7 @@ def chat_with_retry(client, model, messages):
             print(f"Temporary error ({status}). Retrying in {delay}s...")
             time.sleep(delay)
 
-def chat(messages, provider="gemini"):
+def chat(messages, provider="gemini", tools=None, tool_choice=None):
     if provider not in PROVIDERS:
         raise ValueError(f"Unknown provider: {provider}")
 
@@ -76,7 +82,9 @@ def chat(messages, provider="gemini"):
     return chat_with_retry(
         client,
         config["model"],
-        messages
+        messages,
+        tools=tools,
+        tool_choice=tool_choice,
     )
 
 
