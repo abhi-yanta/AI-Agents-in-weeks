@@ -32,22 +32,22 @@ PROVIDERS = {
     },
 }
 
-def chat_with_retry(client, model, messages, tools=None, tool_choice=None):
+def chat_with_retry(client, model, messages, tools=None, return_message=False):
     delays = [1, 2, 4]
 
     for attempt in range(4):
         try:
-            request = dict(
+            response = client.chat.completions.create(
                 model=model,
                 messages=messages,
+                tools=tools
             )
-            if tools is not None:
-                request["tools"] = tools
-            if tool_choice is not None:
-                request["tool_choice"] = tool_choice
-            response = client.chat.completions.create(**request)
             message = response.choices[0].message
-            return response if tools is not None else message.content
+
+            if return_message:
+                return message
+
+            return message.content
 
         except APIStatusError as e:
             status = e.status_code
@@ -63,7 +63,7 @@ def chat_with_retry(client, model, messages, tools=None, tool_choice=None):
             print(f"Temporary error ({status}). Retrying in {delay}s...")
             time.sleep(delay)
 
-def chat(messages, provider="gemini", tools=None, tool_choice=None):
+def chat(messages, provider="gemini", tools=None, return_message=False):
     if provider not in PROVIDERS:
         raise ValueError(f"Unknown provider: {provider}")
 
@@ -84,13 +84,13 @@ def chat(messages, provider="gemini", tools=None, tool_choice=None):
         config["model"],
         messages,
         tools=tools,
-        tool_choice=tool_choice,
+        return_message=return_message
     )
 
 
-def reliable_chat(messages, provider="gemini"):
+def reliable_chat(messages, provider="gemini", tools=None, return_message=False):
     try:
-        return chat(messages, provider=provider)
+        return chat(messages, provider=provider, tools=tools, return_message=return_message)
 
     except APIStatusError as e:
         status = e.status_code
@@ -100,7 +100,7 @@ def reliable_chat(messages, provider="gemini"):
             status == 429 or 500 <= status < 600
         ):
             print("Gemini failed. Switching to Groq...")
-            return chat(messages, provider="groq")
+            return chat(messages, provider="groq", tools=tools, return_message=return_message)
 
         raise
 

@@ -1,5 +1,0 @@
-## D14 · 2026-12-23
-
-- **Built:** Added an OpenAI-compatible function calling round trip for Gemini/Groq, with a safe arithmetic tool, sample weather data, full protocol logging, and an optional 10-run comparison.
-- **Confused:** Provider tool-call behavior and the exact reliability rates still need live runs; model and account availability can affect results.
-- **Tomorrow:** Run `python week2/fc_demo.py --compare` and record the provider success counts.
