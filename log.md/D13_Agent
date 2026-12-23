@@ -1,0 +1,23 @@
+## D02 · 2026-10-30
+
+# QUIZ
+
+Q1. What makes an AI agent different from a traditional LLM chatbot?
+Answer: B. Can use tools and take actions.
+
+Q2. Which of these is an example of an AI agent using a tool? 
+Answer: C. Calling a calculator function to solve 25 × 4.
+
+Q3. What is the role of a tool in an AI agent?
+Answer: B. To perform specific actions the LLM cannot reliably do by itself.
+
+Q4. What happens after an AI agent executes a tool? 
+Answer: C. It can use the tool result to formulate a response.
+
+Q5. Which sequence best describes a basic AI agent tool-calling loop?  
+Answer: B. User → LLM → Tool → LLM → Response.
+
+
+- **Built:** An AI agent (Agent V0) with manual tool calling, JSON parsing, error handling, and tool execution.
+- **Confused:** Understanding the two system prompts and how the LLM uses tool results to generate final responses.
+- **Tomorrow:** Learn about agent workflows and build a more advanced agent with an automated tool-calling loop.
