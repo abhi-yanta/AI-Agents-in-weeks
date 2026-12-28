@@ -7,6 +7,9 @@ from pocket_agent.tools import calc, weather_for
 # Select the provider: "gemini" or "groq"
 PROVIDER = "gemini"
 
+
+
+
 # 1. Declare tools using OpenAI-compatible JSON schemas
 TOOLS = [
     {
@@ -26,3 +29,6 @@ TOOLS = [
             }
         }
     },
+    {
+        
+    }
