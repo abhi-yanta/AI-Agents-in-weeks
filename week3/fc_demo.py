@@ -30,5 +30,20 @@ TOOLS = [
         }
     },
     {
-        
+       
+        "type": "function",
+        "function": {
+            "name": "calculator",
+            "description": "Calculate a basic mathematical expression.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "expression": {
+                        "type": "string",
+                        "description": "Example: 25 * 4"
+                    }
+                },
+                "required": ["expression"]
+            }
+        } 
     }
