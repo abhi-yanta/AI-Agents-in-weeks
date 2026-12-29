@@ -30,7 +30,6 @@ TOOLS = [
         }
     },
     {
-       
         "type": "function",
         "function": {
             "name": "calculator",
@@ -47,3 +46,16 @@ TOOLS = [
             }
         } 
     }
+]
+
+# 2. Connect model tool names to actual Python functions
+def execute_tool(name, arguments):
+
+    if name == "get_weather":
+        return weather_for(arguments["city"])
+
+    elif name == "calculator":
+        return calc(arguments["expression"])
+
+    else:
+        raise ValueError(f"Unknown tool: {name}")
