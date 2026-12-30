@@ -59,3 +59,24 @@ def execute_tool(name, arguments):
 
     else:
         raise ValueError(f"Unknown tool: {name}")
+
+# 3. Start the function-calling conversation
+def run_agent(user_input):
+
+    messages = [
+        {
+            "role": "user",
+            "content": user_input
+        }
+    ]
+
+    for _ in range(5):
+
+        print("\nSending messages to", PROVIDER)
+
+        response = reliable_chat(
+            messages,
+            provider=PROVIDER,
+            tools=TOOLS,
+            return_message=True
+        )
