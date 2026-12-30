@@ -87,3 +87,8 @@ def run_agent(user_input):
         if not response.tool_calls:
             print("\nFinal answer:", response.content)
             return
+
+    # Save the assistant's tool-call message
+        messages.append(
+            response.model_dump(exclude_none=True)
+        )
