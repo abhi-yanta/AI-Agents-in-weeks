@@ -83,3 +83,7 @@ def run_agent(user_input):
         # Display the model's response
         print("Assistant response:", response)
 
+     # If there are no tool calls, show the final answer
+        if not response.tool_calls:
+            print("\nFinal answer:", response.content)
+            return
