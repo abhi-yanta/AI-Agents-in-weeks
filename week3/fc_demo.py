@@ -80,3 +80,6 @@ def run_agent(user_input):
             tools=TOOLS,
             return_message=True
         )
+        # Display the model's response
+        print("Assistant response:", response)
+
