@@ -110,3 +110,13 @@ def run_agent(user_input):
                 result = f"Tool error: {error}"
 
             print("Tool result:", result)
+
+            # 5. Send the result back to the model
+            messages.append({
+                "role": "tool",
+                "tool_call_id": tool_call.id,
+                "content": str(result)
+            })
+
+    print("Maximum tool-call rounds reached.")
+
