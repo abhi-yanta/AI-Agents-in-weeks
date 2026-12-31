@@ -92,3 +92,21 @@ def run_agent(user_input):
         messages.append(
             response.model_dump(exclude_none=True)
         )
+
+        # 4. Execute each requested tool
+        for tool_call in response.tool_calls:
+
+            tool_name = tool_call.function.name
+            arguments = json.loads(
+                tool_call.function.arguments
+            )
+
+            print("\nTool requested:", tool_name)
+            print("Arguments:", arguments)
+
+            try:
+                result = execute_tool(tool_name, arguments)
+            except Exception as error:
+                result = f"Tool error: {error}"
+
+            print("Tool result:", result)
