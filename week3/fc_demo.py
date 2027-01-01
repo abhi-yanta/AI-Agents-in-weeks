@@ -120,3 +120,13 @@ def run_agent(user_input):
 
     print("Maximum tool-call rounds reached.")
 
+    # 6. Run the program
+if __name__ == "__main__":
+
+    print("Native Function Calling Demo")
+    print("Provider:", PROVIDER)
+
+    user_input = input("\nYou: ")
+
+    run_agent(user_input)
+
